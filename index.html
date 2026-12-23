@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050a0f" />
+  <title>Welcome — Share Your Details</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient blurred background driven by the same intro video -->
+  <div class="ambient-bg" aria-hidden="true">
+    <video
+      id="ambientVideo"
+      class="ambient-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="./assets/intro.mp4" type="video/mp4" />
+    </video>
+    <div class="ambient-veil"></div>
+
+    <!-- Extended dark circuit-board backdrop matching the intro video -->
+    <svg class="circuit-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="pcbGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(45, 212, 191, 0.055)" stroke-width="1" />
+          <circle cx="0" cy="0" r="1.2" fill="rgba(52, 211, 153, 0.14)" />
+        </pattern>
+        <radialGradient id="emeraldGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.28" />
+          <stop offset="52%" stop-color="#10b981" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22" />
+          <stop offset="55%" stop-color="#0d9488" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#0d9488" stop-opacity="0" />
+        </radialGradient>
+        <filter id="traceGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.6" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Subtle dark-teal PCB micro-grid -->
+      <rect width="1440" height="900" fill="url(#pcbGrid)" />
+
+      <!-- Soft ambient PCB glow behind intro & form dock -->
+      <ellipse cx="720" cy="655" rx="560" ry="220" fill="url(#emeraldGlow)" />
+      <ellipse cx="220" cy="790" rx="340" ry="180" fill="url(#cyanGlow)" />
+      <ellipse cx="1220" cy="790" rx="340" ry="180" fill="url(#cyanGlow)" />
+      <ellipse cx="720" cy="360" rx="520" ry="280" fill="url(#cyanGlow)" opacity="0.45" />
+
+      <!-- Static metallic circuit traces, IC chips & solder pads -->
+      <g class="pcb-architecture">
+        <!-- Left margin traces -->
+        <path class="trace-base" d="M 0 180 H 110 L 160 230 H 270" />
+        <path class="trace-base trace-base--emerald" d="M 0 260 H 90 L 140 310 V 420 L 190 470 H 310" />
+        <path class="trace-base" d="M 0 380 H 72 L 104 412 V 560 L 154 610 H 320" />
+        <path class="trace-base" d="M 0 510 H 130 L 190 570 V 660 L 230 700 H 360" />
+        <path class="trace-base trace-base--emerald" d="M 0 640 H 96 L 138 682 H 265 L 315 732 H 490" />
+        <path class="trace-base" d="M 0 740 H 170 L 220 790 H 410 L 460 840 H 620" />
+        <path class="trace-base" d="M 0 820 H 120 L 165 865 H 340" />
+
+        <!-- Right margin traces -->
+        <path class="trace-base" d="M 1440 180 H 1330 L 1280 230 H 1170" />
+        <path class="trace-base trace-base--emerald" d="M 1440 260 H 1350 L 1300 310 V 420 L 1250 470 H 1130" />
+        <path class="trace-base" d="M 1440 380 H 1368 L 1336 412 V 560 L 1286 610 H 1120" />
+        <path class="trace-base" d="M 1440 510 H 1310 L 1250 570 V 660 L 1210 700 H 1080" />
+        <path class="trace-base trace-base--emerald" d="M 1440 640 H 1344 L 1302 682 H 1175 L 1125 732 H 950" />
+        <path class="trace-base" d="M 1440 740 H 1270 L 1220 790 H 1030 L 980 840 H 820" />
+        <path class="trace-base" d="M 1440 820 H 1320 L 1275 865 H 1100" />
+
+        <!-- Lower bus fanning straight out from beneath the intro behind the form dock -->
+        <path class="trace-base trace-base--emerald" d="M 560 560 V 630 L 500 690 H 330 L 270 750 H 110" />
+        <path class="trace-base" d="M 620 560 V 650 L 585 685 V 780 L 540 825 H 390 L 340 875 V 900" />
+        <path class="trace-base trace-base--emerald" d="M 680 560 V 665 L 650 695 V 810 L 620 840 V 900" />
+        <path class="trace-base" d="M 720 560 V 900" />
+        <path class="trace-base trace-base--emerald" d="M 760 560 V 665 L 790 695 V 810 L 820 840 V 900" />
+        <path class="trace-base" d="M 820 560 V 650 L 855 685 V 780 L 900 825 H 1050 L 1100 875 V 900" />
+        <path class="trace-base trace-base--emerald" d="M 880 560 V 630 L 940 690 H 1110 L 1170 750 H 1330" />
+
+        <!-- Horizontal trunk rails directly behind the form dock -->
+        <path class="trace-base" d="M 180 658 H 520 L 552 626 H 888 L 920 658 H 1260" />
+        <path class="trace-base trace-base--emerald" d="M 210 756 H 460 L 492 788 H 948 L 980 756 H 1230" />
+        <path class="trace-base" d="M 290 852 H 580 L 610 882 H 830 L 860 852 H 1150" />
+
+        <!-- Subtle micro-IC chip outlines -->
+        <rect class="trace-chip" x="56" y="458" width="44" height="62" rx="4" />
+        <rect class="trace-chip" x="1340" y="458" width="44" height="62" rx="4" />
+        <rect class="trace-chip" x="148" y="698" width="54" height="36" rx="4" />
+        <rect class="trace-chip" x="1238" y="698" width="54" height="36" rx="4" />
+        <rect class="trace-chip" x="424" y="808" width="48" height="28" rx="3" />
+        <rect class="trace-chip" x="968" y="808" width="48" height="28" rx="3" />
+        <rect class="trace-chip" x="688" y="844" width="64" height="32" rx="4" />
+
+        <!-- Circular solder pads / vias -->
+        <circle class="trace-pad" cx="270" cy="230" r="3.5" />
+        <circle class="trace-pad" cx="1170" cy="230" r="3.5" />
+        <circle class="trace-pad" cx="310" cy="470" r="3.5" />
+        <circle class="trace-pad" cx="1130" cy="470" r="3.5" />
+        <circle class="trace-pad" cx="320" cy="610" r="3.5" />
+        <circle class="trace-pad" cx="1120" cy="610" r="3.5" />
+        <circle class="trace-pad" cx="180" cy="658" r="3.2" />
+        <circle class="trace-pad" cx="1260" cy="658" r="3.2" />
+        <circle class="trace-pad" cx="360" cy="700" r="3.5" />
+        <circle class="trace-pad" cx="1080" cy="700" r="3.5" />
+        <circle class="trace-pad" cx="490" cy="732" r="3.5" />
+        <circle class="trace-pad" cx="950" cy="732" r="3.5" />
+        <circle class="trace-pad" cx="210" cy="756" r="3" />
+        <circle class="trace-pad" cx="1230" cy="756" r="3" />
+        <circle class="trace-pad" cx="620" cy="840" r="3.5" />
+        <circle class="trace-pad" cx="820" cy="840" r="3.5" />
+        <circle class="trace-pad" cx="290" cy="852" r="3" />
+        <circle class="trace-pad" cx="1150" cy="852" r="3" />
+        <circle class="trace-pad" cx="110" cy="750" r="3.5" />
+        <circle class="trace-pad" cx="1330" cy="750" r="3.5" />
+        <circle class="trace-pad" cx="340" cy="865" r="3" />
+        <circle class="trace-pad" cx="1100" cy="865" r="3" />
+      </g>
+
+      <!-- Animated neon signal pulses -->
+      <g class="pcb-pulses" filter="url(#traceGlow)">
+        <path class="trace-pulse d1" d="M 560 560 V 630 L 500 690 H 330 L 270 750 H 110" />
+        <path class="trace-pulse d3" d="M 880 560 V 630 L 940 690 H 1110 L 1170 750 H 1330" />
+        <path class="trace-pulse trace-pulse--cyan d2" d="M 180 658 H 520 L 552 626 H 888 L 920 658 H 1260" />
+        <path class="trace-pulse d4" d="M 210 756 H 460 L 492 788 H 948 L 980 756 H 1230" />
+        <path class="trace-pulse trace-pulse--cyan d5" d="M 0 640 H 96 L 138 682 H 265 L 315 732 H 490" />
+        <path class="trace-pulse trace-pulse--cyan d6" d="M 1440 640 H 1344 L 1302 682 H 1175 L 1125 732 H 950" />
+        <path class="trace-pulse d2" d="M 0 260 H 90 L 140 310 V 420 L 190 470 H 310" />
+        <path class="trace-pulse d5" d="M 1440 260 H 1350 L 1300 310 V 420 L 1250 470 H 1130" />
+      </g>
+
+      <!-- Subtle floating emerald & cyan sparks -->
+      <g class="pcb-sparks">
+        <circle class="spark d1" cx="128" cy="215" r="2" />
+        <circle class="spark d4" cx="1312" cy="208" r="1.8" />
+        <circle class="spark d2" cx="215" cy="390" r="1.6" />
+        <circle class="spark d5" cx="1226" cy="405" r="2" />
+        <circle class="spark d3" cx="92" cy="560" r="1.8" />
+        <circle class="spark d6" cx="1348" cy="572" r="1.6" />
+        <circle class="spark d2" cx="285" cy="642" r="2.1" />
+        <circle class="spark d4" cx="1158" cy="638" r="1.9" />
+        <circle class="spark d1" cx="448" cy="708" r="1.5" />
+        <circle class="spark d5" cx="994" cy="712" r="1.6" />
+        <circle class="spark d3" cx="164" cy="804" r="2" />
+        <circle class="spark d6" cx="1276" cy="798" r="2" />
+        <circle class="spark d2" cx="566" cy="836" r="1.7" />
+        <circle class="spark d4" cx="878" cy="842" r="1.7" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 3-band non-overlapping layout shell -->
+  <div class="page-shell">
+    <!-- Band 1: Top bar (normal flow, never overlaps intro video) -->
+    <header class="top-bar">
+      <div class="video-controls" role="group" data-i18n-aria="controls.group" aria-label="Background video controls">
+        <button
+          type="button"
+          id="btnMute"
+          class="icon-btn"
+          aria-pressed="true"
+          data-i18n-aria="controls.unmute"
+          aria-label="Unmute background video"
+        >
+          <svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btnPlayPause"
+          class="icon-btn"
+          aria-pressed="false"
+          data-i18n-aria="controls.pause"
+          aria-label="Pause background video"
+        >
+          <svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btnReplay"
+          class="icon-btn"
+          data-i18n-aria="controls.replay"
+          aria-label="Replay intro video"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="lang-switcher" id="langSwitcher">
+        <button
+          type="button"
+          id="langBtn"
+          class="lang-btn"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="langMenu"
+          data-i18n-aria="lang.label"
+          aria-label="Choose language"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langCurrentLabel">English</span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <ul id="langMenu" class="lang-menu" role="listbox" tabindex="-1" hidden>
+          <li role="option" data-lang="en" aria-selected="true" tabindex="0">
+            <span>English</span>
+            <span class="lang-code">EN</span>
+          </li>
+          <li role="option" data-lang="ar" aria-selected="false" tabindex="0">
+            <span>العربية</span>
+            <span class="lang-code">AR</span>
+          </li>
+          <li role="option" data-lang="fr" aria-selected="false" tabindex="0">
+            <span>Français</span>
+            <span class="lang-code">FR</span>
+          </li>
+          <li role="option" data-lang="es" aria-selected="false" tabindex="0">
+            <span>Español</span>
+            <span class="lang-code">ES</span>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Band 2: Unobstructed intro video stage (zero scrim, zero overlay) -->
+    <section class="intro-stage" aria-label="Intro video">
+      <video
+        id="bgVideo"
+        class="intro-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="./assets/intro.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- Band 3: Glassmorphic form dock strictly below the intro video -->
+    <main class="form-dock-wrap">
+      <section class="form-dock" id="formCard" aria-labelledby="cardTitle">
+        <!-- Form View -->
+        <div id="formView" class="view">
+          <div class="dock-header">
+            <h1 id="cardTitle" class="dock-title" data-i18n="header.title">Let’s Connect</h1>
+            <p class="dock-subtitle" data-i18n="header.subtitle">
+              Share your details below and we’ll reach out on WhatsApp.
+            </p>
+          </div>
+
+          <div id="formAlert" class="form-alert" role="alert" hidden></div>
+
+          <form id="leadForm" class="lead-form" novalidate>
+            <!-- Honeypot field for basic bot protection -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="companyWebsite">Website</label>
+              <input type="text" id="companyWebsite" name="company_website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="fullName" data-i18n="fields.name.label">Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="name"
+                autocomplete="name"
+                required
+                data-i18n-placeholder="fields.name.placeholder"
+                placeholder="Enter your full name"
+                aria-describedby="error-name"
+              />
+              <p id="error-name" class="field-error" data-error-for="name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="jobOrEducation" data-i18n="fields.job.label">Job or Education</label>
+              <input
+                type="text"
+                id="jobOrEducation"
+                name="jobOrEducation"
+                autocomplete="organization-title"
+                required
+                data-i18n-placeholder="fields.job.placeholder"
+                placeholder="e.g., Designer, Engineer, Student"
+                aria-describedby="error-jobOrEducation"
+              />
+              <p id="error-jobOrEducation" class="field-error" data-error-for="jobOrEducation" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="whatsapp" data-i18n="fields.whatsapp.label">WhatsApp</label>
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                inputmode="tel"
+                dir="ltr"
+                autocomplete="tel"
+                required
+                data-i18n-placeholder="fields.whatsapp.placeholder"
+                placeholder="+20 100 123 4567"
+                aria-describedby="error-whatsapp"
+              />
+              <p id="error-whatsapp" class="field-error" data-error-for="whatsapp" role="alert"></p>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label" data-i18n="form.submit">Submit Details</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success View -->
+        <div id="successView" class="view success-view" hidden aria-live="polite">
+          <div class="success-content">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="success-copy">
+              <h2 class="success-title" data-i18n="success.title">Thank you!</h2>
+              <p class="success-message" data-i18n="success.message">
+                Your details have been received. We’ll be in touch with you on WhatsApp soon.
+              </p>
+            </div>
+          </div>
+          <button type="button" id="btnReset" class="secondary-btn" data-i18n="success.reset">
+            Submit another response
+          </button>
+        </div>
+
+        <!-- Subtle Demo Mode Strip (only shown when GOOGLE_SCRIPT_URL is empty) -->
+        <footer id="demoNotice" class="demo-notice" hidden>
+          <span class="demo-text" data-i18n="demo.notice">
+            Demo mode — saved locally until your Google Sheet URL is added in config.js.
+          </span>
+          <button type="button" id="btnExportCsv" class="demo-export-btn" hidden>
+            <span data-i18n="demo.export">Download Demo CSV</span>
+            <span id="demoCount" class="demo-count">(0)</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
